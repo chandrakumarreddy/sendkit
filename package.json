@@ -1,6 +1,5 @@
 {
   "name": "@chandrap/sendkit",
-  "private": true,
   "workspaces": [
     "apps/*",
     "packages/*"
