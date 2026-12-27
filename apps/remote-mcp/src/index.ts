@@ -1,4 +1,7 @@
-import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
+import {
+  McpServer,
+  WebStandardStreamableHTTPServerTransport,
+} from "@modelcontextprotocol/server";
 import { createClerkClient } from "@clerk/backend";
 import { generateProtectedResourceMetadata } from "@clerk/mcp-tools/server";
 import { Context, Hono } from "hono";
@@ -55,7 +58,10 @@ const createServer = (botToken: string) => {
 const app = new Hono();
 
 function protectedResourceMetadataUrl(c: Context, botToken: string) {
-  return new URL(`/.well-known/oauth-protected-resource/${botToken}/mcp`, c.req.url).toString();
+  return new URL(
+    `/.well-known/oauth-protected-resource/${botToken}/mcp`,
+    c.req.url,
+  ).toString();
 }
 
 function unauthorizedMcpResponse(c: Context, botToken: string) {
@@ -70,7 +76,10 @@ app.get("/.well-known/oauth-protected-resource/:botToken/mcp", (c) => {
   return c.json(
     generateProtectedResourceMetadata({
       publishableKey: clerkPublishableKey,
-      resourceUrl: new URL(`/${c.req.param("botToken")}/mcp`, c.req.url).toString(),
+      resourceUrl: new URL(
+        `/${c.req.param("botToken")}/mcp`,
+        c.req.url,
+      ).toString(),
     }),
   );
 });
