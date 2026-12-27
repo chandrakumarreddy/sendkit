@@ -2,10 +2,10 @@
 
 Send Telegram messages from the command line or from TypeScript.
 
-| Package                          | Description                                       |
-| -------------------------------- | ------------------------------------------------- |
-| [`packages/cli`](packages/cli)   | `sendkit` command-line interface                  |
-| [`packages/core`](packages/core) | `sendkit-core`, schemas and `sendTelegramMessage` |
+| Package                          | Description                                                 |
+| -------------------------------- | ----------------------------------------------------------- |
+| [`packages/cli`](packages/cli)   | `@chandrap/sendkit` command-line interface                  |
+| [`packages/core`](packages/core) | `@chandrap/sendkit-core`, schemas and `sendTelegramMessage` |
 
 ## Setup
 
@@ -33,10 +33,10 @@ bun dev:cli telegram 123456789 "Hello from sendkit"
 
 ## Core
 
-Workspace packages can depend on `"sendkit-core": "workspace:*"`:
+Workspace packages can depend on `"@chandrap/sendkit-core": "workspace:*"`:
 
 ```ts
-import { sendTelegramMessage } from "sendkit-core";
+import { sendTelegramMessage } from "@chandrap/sendkit-core";
 
 const { message_id } = await sendTelegramMessage({
   bot_token: process.env.TELEGRAM_BOT_TOKEN!,

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sendkit",
+      "name": "@chandrap/sendkit",
       "devDependencies": {
         "@types/node": "^26.6.12",
         "oxfmt": "^0.84.0",
@@ -18,19 +18,19 @@
     "apps/remote-mcp": {
       "name": "remote-mcp",
       "dependencies": {
+        "@chandrap/sendkit-core": "workspace:*",
         "@clerk/backend": "^3.41.0",
         "@clerk/mcp-tools": "^1.2.1",
         "@modelcontextprotocol/server": "^2.6.0",
         "hono": "^5.0.6",
-        "sendkit-core": "workspace:*",
       },
     },
     "packages/cli": {
-      "name": "sendkit",
+      "name": "@chandrap/sendkit",
       "version": "0.0.0",
       "dependencies": {
+        "@chandrap/sendkit-core": "workspace:*",
         "commander": "^15.1.0",
-        "sendkit-core": "workspace:*",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -38,24 +38,30 @@
       },
     },
     "packages/core": {
-      "name": "sendkit-core",
+      "name": "@chandrap/sendkit-core",
       "version": "0.0.1",
       "dependencies": {
         "zod": "^4.6.7",
       },
     },
     "packages/local-mcp": {
-      "name": "sendkit-local-mcp",
+      "name": "@chandrap/sendkit-local-mcp",
       "version": "1.0.0",
       "dependencies": {
+        "@chandrap/sendkit-core": "workspace:*",
         "@modelcontextprotocol/client": "^2.6.0",
         "@modelcontextprotocol/server": "^2.6.0",
-        "sendkit-core": "workspace:*",
         "zod": "^4.6.7",
       },
     },
   },
   "packages": {
+    "@chandrap/sendkit": ["@chandrap/sendkit@workspace:packages/cli"],
+
+    "@chandrap/sendkit-core": ["@chandrap/sendkit-core@workspace:packages/core"],
+
+    "@chandrap/sendkit-local-mcp": ["@chandrap/sendkit-local-mcp@workspace:packages/local-mcp"],
+
     "@clerk/backend": ["@clerk/backend@3.41.0", "", { "dependencies": { "@clerk/shared": "^4.55.0", "standardwebhooks": "^1.0.0" } }, "sha512-sDGzXhdLW5JvB/KgEZNrXwPnfP96ojq0M1xv33xnf0THYnqEjbYrx+paBezLoXm1ABMNMAROmdECypexDk63Yw=="],
 
     "@clerk/mcp-tools": ["@clerk/mcp-tools@1.2.1", "", { "dependencies": { "zod": "^4.2.0" }, "peerDependencies": { "@clerk/backend": "^3.19.0", "@clerk/express": "^2.1.70", "@clerk/nextjs": "^7.9.5", "@modelcontextprotocol/node": "^2.1.2", "@modelcontextprotocol/sdk": "^1.32.0", "@modelcontextprotocol/server": "^2.3.0", "@opentelemetry/api": "^1.9.0", "better-sqlite3": "^8.7.0", "express": "^5.0.0", "hono": "^4.0.0 || ^5.0.0", "mcp-handler": "^2.0.0", "next": "^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0", "pg": "^8.11.0", "redis": "^4.0.0" }, "optionalPeers": ["@clerk/backend", "@clerk/express", "@clerk/nextjs", "@modelcontextprotocol/node", "@modelcontextprotocol/sdk", "@modelcontextprotocol/server", "@opentelemetry/api", "better-sqlite3", "express", "hono", "mcp-handler", "next", "pg", "redis"] }, "sha512-IAqQ4G7J7FID67o1FDvRBs3OWgD52HD4dKE8DfquAHCMD/RbFcqU8IJE/jtBDkicHoNYfLocX9M7blT4idG9eQ=="],
@@ -297,12 +303,6 @@
     "rolldown": ["rolldown@1.6.0", "", { "dependencies": { "@oxc-project/types": "=0.164.0", "@rolldown/pluginutils": "^1.0.0" }, "optionalDependencies": { "@rolldown/binding-android-arm-eabi": "1.6.0", "@rolldown/binding-android-arm64": "1.6.0", "@rolldown/binding-darwin-arm64": "1.6.0", "@rolldown/binding-darwin-x64": "1.6.0", "@rolldown/binding-freebsd-x64": "1.6.0", "@rolldown/binding-linux-arm-gnueabihf": "1.6.0", "@rolldown/binding-linux-arm64-gnu": "1.6.0", "@rolldown/binding-linux-arm64-musl": "1.6.0", "@rolldown/binding-linux-ppc64-gnu": "1.6.0", "@rolldown/binding-linux-s390x-gnu": "1.6.0", "@rolldown/binding-linux-x64-gnu": "1.6.0", "@rolldown/binding-linux-x64-musl": "1.6.0", "@rolldown/binding-openharmony-arm64": "1.6.0", "@rolldown/binding-wasm32-wasi": "1.6.0", "@rolldown/binding-win32-arm64-msvc": "1.6.0", "@rolldown/binding-win32-x64-msvc": "1.6.0" }, "bin": { "rolldown": "./bin/cli.mjs" } }, "sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ=="],
 
     "rolldown-plugin-dts": ["rolldown-plugin-dts@0.31.3", "", { "dependencies": { "get-tsconfig": "5.0.0-beta.7", "obug": "^3.0.0", "yuku": "^0.30.2" }, "peerDependencies": { "@volar/typescript": "~2.4.0", "@vue/language-core": "^3.2.0", "rolldown": "^1.5.0", "tsrs": "~7.1.0", "typescript": "^5.0.0 || ^6.0.0 || ~7.0.0 || ~7.1.0", "vue-tsc": "^3.2.0" }, "optionalPeers": ["@volar/typescript", "@vue/language-core", "tsrs", "typescript", "vue-tsc"] }, "sha512-LpBw1Svo9yx/MTzo5zeFpnmsFCpmMm+3Iq+/lYVoV83XTpEtjElcoSdmcAVuXRYP4UU6MynvISdmPw5Fl6gQSg=="],
-
-    "sendkit": ["sendkit@workspace:packages/cli"],
-
-    "sendkit-core": ["sendkit-core@workspace:packages/core"],
-
-    "sendkit-local-mcp": ["sendkit-local-mcp@workspace:packages/local-mcp"],
 
     "shebang-command": ["shebang-command@2.0.0", "", { "dependencies": { "shebang-regex": "^3.0.0" } }, "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA=="],
 

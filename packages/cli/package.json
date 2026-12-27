@@ -1,11 +1,11 @@
 {
-  "name": "sendkit",
+  "name": "@chandrap/sendkit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
+    "@chandrap/sendkit-core": "workspace:*",
     "commander": "^15.1.0",
-    "sendkit-core": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {
