@@ -1,5 +1,7 @@
 node_modules
 dist
+.mcp.json
+opencode.json
 .env
 .env.*
 !.env.example
