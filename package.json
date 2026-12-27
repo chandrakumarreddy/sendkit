@@ -4,14 +4,17 @@
   "type": "module",
   "private": true,
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
     "dev:cli": "bun run packages/cli/src/main.ts",
+    "dev:remote-server": "bun run apps/remote-mcp/src/index.ts",
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^26.6.12"
   },
   "peerDependencies": {
     "typescript": "^7"

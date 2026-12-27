@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sendkit": {
+      "type": "stdio",
+      "command": "bun",
+      "args": ["run", "src/index.ts"],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": ""
+      }
+    }
+  }
+}
