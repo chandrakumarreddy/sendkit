@@ -17,7 +17,7 @@
     },
     "apps/remote-mcp": {
       "name": "remote-mcp",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "dependencies": {
         "@chandrap/sendkit-core": "workspace:*",
         "@clerk/backend": "^3.41.0",
@@ -29,7 +29,7 @@
     },
     "packages/cli": {
       "name": "@chandrap/sendkit",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "dependencies": {
         "@chandrap/sendkit-core": "workspace:*",
         "commander": "^15.1.0",
@@ -41,7 +41,7 @@
     },
     "packages/core": {
       "name": "@chandrap/sendkit-core",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "dependencies": {
         "zod": "^4.6.7",
       },
