@@ -1,32 +1,68 @@
 import { Command } from "commander";
-import { sendTelegramMessage, TelegramMessageOptions } from "sendkit-core";
+import { sendTelegramMessage } from "sendkit-core";
+import { homedir } from "node:os";
+import { z } from "zod";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const program = new Command();
 
+program.name("sendkit").description("Sendkit for telegram bot");
+
+const configPath = join(homedir(), ".config", "sendkit", "config.json");
+const cliConfigSchema = z.object({
+  telegramBotToken: z.string().min(1).optional(),
+});
+
+const writeTelegramBotToken = (token: string) => {
+  mkdirSync(dirname(configPath), { recursive: true });
+  writeFileSync(
+    configPath,
+    `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`,
+    {
+      mode: 0o600,
+    },
+  );
+};
+
+const readTelegramBotToken = () => {
+  if (!existsSync(configPath)) {
+    throw new Error("Telegram bot token is required, Run sendkit init");
+  }
+  const config = cliConfigSchema.parse(
+    JSON.parse(readFileSync(configPath, "utf-8")),
+  );
+
+  const token = config.telegramBotToken;
+
+  if (!token) {
+    throw new Error("Telegram bot token is required. Run sendkit inint");
+  }
+
+  return token;
+};
+
 program
-  .name("sendkit")
-  .description("Sendkit for telegram bot")
+  .command("init")
+  .description("inialitize sendkit")
+  .requiredOption(
+    "--telegram-bot-token <bot-token>",
+    "Please provide your telegram bot token",
+  )
+  .action(({ telegramBotToken }) => {
+    writeTelegramBotToken(telegramBotToken);
+    console.log(`Saved sendkit config cli to ${configPath}`);
+  });
+
+program
   .command("telegram")
   .description("Telegram commands")
   .argument("<chat id>", "Telegram chatid")
   .argument("<chat message>", "Telegram chat message")
   .action(async (chatId, chatMessage) => {
-    if (!process.env.TELEGRAM_BOT_TOKEN) {
-      console.error("TELEGRAM_BOT_TOKEN is not set");
-      process.exit(1);
-    }
-    if (!chatId) {
-      console.error("Chat id is required");
-      process.exit(1);
-    }
-    if (!chatMessage) {
-      console.error("Chat message is required");
-      process.exit(1);
-    }
-
     try {
       const data = await sendTelegramMessage({
-        bot_token: process.env.TELEGRAM_BOT_TOKEN,
+        bot_token: readTelegramBotToken(),
         chat_id: parseInt(chatId),
         chat_message: chatMessage,
       });
