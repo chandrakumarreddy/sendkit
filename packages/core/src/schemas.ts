@@ -23,13 +23,14 @@ export const telegramSendMessageRequestSchema = z
 export const telegramSendMessageResponseSchema = z
   .object({
     ok: z.boolean(),
-    result: z.object({
-      message_id: z.number(),
-    }),
+    result: z
+      .object({
+        message_id: z.number(),
+      })
+      .optional(),
     error_code: z.number().optional(),
     description: z.string().optional(),
-  })
-  .strict();
+  });
 
 export const telegramResponseOutputSchema = z.object({
   ok: z.boolean(),

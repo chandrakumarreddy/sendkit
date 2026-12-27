@@ -35,7 +35,8 @@ program
       );
       process.exit(0);
     } catch (error) {
-      console.error(error);
+      const reason = error instanceof Error ? error.message : String(error);
+      console.error(`Message failed to send ${reason}`);
       process.exit(1);
     }
   });
