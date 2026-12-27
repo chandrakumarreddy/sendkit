@@ -2,9 +2,9 @@
 
 Send Telegram messages from the command line or from TypeScript.
 
-| Package | Description |
-| --- | --- |
-| [`packages/cli`](packages/cli) | `sendkit` command-line interface |
+| Package                          | Description                                       |
+| -------------------------------- | ------------------------------------------------- |
+| [`packages/cli`](packages/cli)   | `sendkit` command-line interface                  |
 | [`packages/core`](packages/core) | `sendkit-core`, schemas and `sendTelegramMessage` |
 
 ## Setup

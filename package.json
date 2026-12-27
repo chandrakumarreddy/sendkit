@@ -1,16 +1,20 @@
 {
   "name": "sendkit",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
+  "type": "module",
+  "module": "index.ts",
   "scripts": {
+    "format": "oxfmt . --write",
+    "format:check": "oxfmt . --check",
+    "lint": "oxlint . --deny-warnings",
+    "lint:fix": "oxlint . --fix",
     "dev:cli": "bun run packages/cli/src/main.ts",
     "dev:remote-server": "bun run apps/remote-mcp/src/index.ts",
-    "typecheck": "bun check"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -20,17 +20,16 @@ export const telegramSendMessageRequestSchema = z
   })
   .strict();
 
-export const telegramSendMessageResponseSchema = z
-  .object({
-    ok: z.boolean(),
-    result: z
-      .object({
-        message_id: z.number(),
-      })
-      .optional(),
-    error_code: z.number().optional(),
-    description: z.string().optional(),
-  });
+export const telegramSendMessageResponseSchema = z.object({
+  ok: z.boolean(),
+  result: z
+    .object({
+      message_id: z.number(),
+    })
+    .optional(),
+  error_code: z.number().optional(),
+  description: z.string().optional(),
+});
 
 export const telegramResponseOutputSchema = z.object({
   ok: z.boolean(),
@@ -39,15 +38,7 @@ export const telegramResponseOutputSchema = z.object({
 });
 
 export type TelegramMessageInput = z.infer<typeof telegramMessageInputSchema>;
-export type TelegramMessageOptions = z.infer<
-  typeof telegramMessageOptionsSchema
->;
-export type TelegramSendMessageRequest = z.infer<
-  typeof telegramSendMessageRequestSchema
->;
-export type TelegramSendMessageResponse = z.infer<
-  typeof telegramSendMessageResponseSchema
->;
-export type TelegramResponseOutput = z.infer<
-  typeof telegramResponseOutputSchema
->;
+export type TelegramMessageOptions = z.infer<typeof telegramMessageOptionsSchema>;
+export type TelegramSendMessageRequest = z.infer<typeof telegramSendMessageRequestSchema>;
+export type TelegramSendMessageResponse = z.infer<typeof telegramSendMessageResponseSchema>;
+export type TelegramResponseOutput = z.infer<typeof telegramResponseOutputSchema>;

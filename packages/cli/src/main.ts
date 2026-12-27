@@ -16,22 +16,16 @@ const cliConfigSchema = z.object({
 
 const writeTelegramBotToken = (token: string) => {
   mkdirSync(dirname(configPath), { recursive: true });
-  writeFileSync(
-    configPath,
-    `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`,
-    {
-      mode: 0o600,
-    },
-  );
+  writeFileSync(configPath, `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`, {
+    mode: 0o600,
+  });
 };
 
 const readTelegramBotToken = () => {
   if (!existsSync(configPath)) {
     throw new Error("Telegram bot token is required, Run sendkit init");
   }
-  const config = cliConfigSchema.parse(
-    JSON.parse(readFileSync(configPath, "utf-8")),
-  );
+  const config = cliConfigSchema.parse(JSON.parse(readFileSync(configPath, "utf-8")));
 
   const token = config.telegramBotToken;
 
@@ -45,10 +39,7 @@ const readTelegramBotToken = () => {
 program
   .command("init")
   .description("inialitize sendkit")
-  .requiredOption(
-    "--telegram-bot-token <bot-token>",
-    "Please provide your telegram bot token",
-  )
+  .requiredOption("--telegram-bot-token <bot-token>", "Please provide your telegram bot token")
   .action(({ telegramBotToken }) => {
     writeTelegramBotToken(telegramBotToken);
     console.log(`Saved sendkit config cli to ${configPath}`);
@@ -66,9 +57,7 @@ program
         chat_id: parseInt(chatId),
         chat_message: chatMessage,
       });
-      console.log(
-        `Message sent to ${data.chat_id} with message id: ${data.message_id}`,
-      );
+      console.log(`Message sent to ${data.chat_id} with message id: ${data.message_id}`);
       process.exit(0);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
