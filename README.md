@@ -1,23 +1,54 @@
 # sendkit
 
-To install dependencies:
+Send Telegram messages from the command line or from TypeScript.
+
+| Package | Description |
+| --- | --- |
+| [`packages/cli`](packages/cli) | `sendkit` command-line interface |
+| [`packages/core`](packages/core) | `sendkit-core`, schemas and `sendTelegramMessage` |
+
+## Setup
+
+Requires [Bun](https://bun.com) and a bot token from [@BotFather](https://t.me/BotFather).
 
 ```bash
 bun install
 ```
 
-To run:
+Set the token in a `.env` file at the repo root:
 
 ```bash
-bun run index.ts
+TELEGRAM_BOT_TOKEN=your-bot-token
 ```
 
-To type check:
+## CLI
 
 ```bash
-bun check
+bun dev:cli telegram <chat id> <chat message>
 ```
 
-Run `bun lint` to find problems in the code and `bun fmt` to format it.
+```bash
+bun dev:cli telegram 123456789 "Hello from sendkit"
+```
 
-This project was created using `bun init` in bun v1.5.1. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Core
+
+Workspace packages can depend on `"sendkit-core": "workspace:*"`:
+
+```ts
+import { sendTelegramMessage } from "sendkit-core";
+
+const { message_id } = await sendTelegramMessage({
+  bot_token: process.env.TELEGRAM_BOT_TOKEN!,
+  chat_id: 123456789,
+  chat_message: "Hello from sendkit",
+});
+```
+
+Input is validated with Zod, and the call throws if validation or sending fails.
+
+## Development
+
+```bash
+bun typecheck
+```
