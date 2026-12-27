@@ -6,6 +6,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@clerk/backend": "^3.41.0",
+    "@clerk/mcp-tools": "^1.2.1",
     "@modelcontextprotocol/server": "^2.6.0",
     "hono": "^5.0.6",
     "sendkit-core": "workspace:*"
