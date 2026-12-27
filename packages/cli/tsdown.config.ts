@@ -12,6 +12,6 @@ export default defineConfig({
   outDir: "dist",
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
   deps: {
-    neverBundle: true,
+    neverBundle: ["@chandrap/sendkit-core", "commander", "zod"],
   },
 });

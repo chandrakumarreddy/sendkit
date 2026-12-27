@@ -12,6 +12,13 @@ export default defineConfig({
   outDir: "dist",
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
   deps: {
-    neverBundle: true,
+    neverBundle: [
+      "@chandrap/sendkit-core",
+      "@clerk/backend",
+      "@clerk/mcp-tools",
+      "@modelcontextprotocol/server",
+      "hono",
+      "zod",
+    ],
   },
 });
